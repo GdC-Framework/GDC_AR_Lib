@@ -114,4 +114,4 @@ Prefab : `Prefabs/AI/Artillery/GDC_ArtilleryFireSupport.et`, tirs de mortier ser
 
 ## Licence
 
-Arma Public License Share Alike (APL-SA), © 2025-2026 tanin69 / Grèce de canards. Détail et exceptions : [LICENSING.md](../../LICENSING.md).
+Arma Public License Share Alike (APL-SA), © 2025-2026 tanin69 / Grèce de canards. Détail et exceptions : [LICENSING.md](../LICENSING.md).

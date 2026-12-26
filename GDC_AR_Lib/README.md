@@ -114,4 +114,4 @@ Prefab: `Prefabs/AI/Artillery/GDC_ArtilleryFireSupport.et`, mortar fire served b
 
 ## License
 
-Arma Public License Share Alike (APL-SA), © 2025-2026 tanin69 / Grèce de canards. Details and exceptions: [LICENSING.md](../../LICENSING.md).
+Arma Public License Share Alike (APL-SA), © 2025-2026 tanin69 / Grèce de canards. Details and exceptions: [LICENSING.md](../LICENSING.md).
