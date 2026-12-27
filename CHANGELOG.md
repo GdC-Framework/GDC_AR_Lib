@@ -1,12 +1,12 @@
 # Changelog
 
-Versions publiées sur le Workshop Bohemia, de la plus récente à la plus ancienne. Le texte de chaque version reprend celui publié sur le Workshop, en anglais : `ADDED`, `FIXED`, `CHANGED`
+Versions published on the Bohemia Workshop, newest first. The text of each version is the one published on the Workshop: `ADDED`, `FIXED`, `CHANGED`, `REMOVED`.
 
-À compléter à chaque publication.
+To be completed at each publication.
 
 ## GDC AR Lib
 
-[Historique sur le Workshop](https://reforger.armaplatform.com/workshop/690756F509F253EB-GDCARLib/changelog)
+[History on the Workshop](https://reforger.armaplatform.com/workshop/690756F509F253EB-GDCARLib/changelog)
 
 ### 1.9.1 - 2026-12-20
 
@@ -110,4 +110,4 @@ Versions publiées sur le Workshop Bohemia, de la plus récente à la plus ancie
 
 ### 0.0.1 - 2026-04-03
 
-- Première publication, sans texte de version.
+- First publication, without a change note.

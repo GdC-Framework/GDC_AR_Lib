@@ -4,7 +4,7 @@ Library of features for the missions of the Grèce de canards community. Arma Re
 
 - [Documentation of the mod](GDC_AR_Lib/README.md)
 - [Changelog](CHANGELOG.md): versions published on the Workshop
-- [Backlog](BACKLOG.md): work to do (French)
+- [Backlog](BACKLOG.md): work to do
 - [Licensing](LICENSING.md): APL-SA for the addon, GNU GPL v3 for the standalone scripts, and the exceptions
 
 ## History
