@@ -1,54 +1,54 @@
 # Backlog
 
-Travaux à faire sur GDC AR Lib, sans ordre de priorité imposé. Un point terminé est retiré d'ici ; s'il est publié, il passe dans le [changelog](CHANGELOG.md).
+Work to do on GDC AR Lib, in no particular order. A finished item is removed from here; once published, it goes to the [changelog](CHANGELOG.md).
 
 ## GDC AR Lib
 
-### Réduire les dépendances de l'addon
+### Reduce the addon's dependencies
 
-`addon.gproj` déclare TILW et Coalition VON : toute mission qui charge GDC AR Lib entraîne ces mods, même si elle n'utilise pas les fonctions concernées.
+`addon.gproj` declares TILW and Coalition VON: any mission that loads GDC AR Lib brings in these mods, even if it does not use the features concerned.
 
-| Mod | Origine relevée dans le code |
+| Mod | Origin found in the code |
 |---|---|
-| TILW | `GDC_ArtilleryFireSupportComponent` (module d'artillerie IA) : déclenchement par flag de mission |
-| Coalition VON | `GDC_SCR_GroupsManagerComponent_SlotRadios` (radios par slot) |
+| TILW | `GDC_ArtilleryFireSupportComponent` (AI artillery module): triggered by a mission flag |
+| Coalition VON | `GDC_SCR_GroupsManagerComponent_SlotRadios` (per-slot radios) |
 
-### Appui feu
+### Fire support
 
-- Regrouper les appuis d'une mission dans une seule entité portant la liste de ses appuis. Une première tentative a été annulée le 2026-10-30 : à refaire avec Workbench fermé, code, prefab et layer changés d'un seul coup.
-- Étendre le module à d'autres appuis : aérien, CAS, logistique.
+- Group a mission's supports in a single entity that holds the list of its supports. A first attempt was cancelled on 2026-10-30: to be redone with the Workbench closed, changing code, prefab and layer all at once.
+- Extend the module to other supports: air, CAS, logistics.
 
-### Radios par slot
+### Per-slot radios
 
-- Corriger la description de `m_sGDC_LongRangeFrequency` : elle dit que les radios de véhicules sont réglées sur cette fréquence, or aucun script GDC ne le fait plus.
-- Dérouler les tests sur serveur dédié (préréglages par slot, reconnexion, respawn). Ils étaient encore à faire en octobre : à confirmer.
+- Fix the description of `m_sGDC_LongRangeFrequency`: it says that vehicle radios are set to this frequency, but no GDC script does so any more.
+- Run the tests on a dedicated server (per-slot presets, reconnection, respawn). They were still to be done in October: to be confirmed.
 
-### Sac radio avec rangement pour la longue portée CVON
+### Radio backpack with storage for the CVON long-range radio
 
-Le combiné partagé de CVON (*Grab Handset* sur le dos du porteur, cordon de 3 m) exige un manpack : une radio longue portée CVON portée **et** un sac radio sur le dos, c'est-à-dire un sac portant un composant radio, même désactivé (`CVON_Manpack.IsWearingRadioBackpack`). Les sacs radio du jeu de base (AN/PRC-77, R-107M) n'ont aucun rangement : leur seul composant d'objet est `SCR_DeployableInventoryItemInventoryComponent` (point de réapparition déployable). Le FILBE radio de RHS non plus. La radio CVON (PRC-117, R-168 : 1,3 kg, volume 300, 10×10×10) doit donc aller ailleurs.
+CVON's shared handset (*Grab Handset* on the carrier's back, 3 m cord) requires a manpack: a carried CVON long-range radio **and** a radio backpack on the back, that is a backpack with a radio component, even a disabled one (`CVON_Manpack.IsWearingRadioBackpack`). The base game's radio backpacks (AN/PRC-77, R-107M) have no storage: their only item component is `SCR_DeployableInventoryItemInventoryComponent` (deployable spawn point). Neither does RHS's FILBE radio backpack. The CVON radio (PRC-117, R-168: 1.3 kg, volume 300, 10×10×10) therefore has to go somewhere else.
 
-Prefab enfant dans GDC AR Lib, par exemple `GDC_Radio_ANPRC77_Backpack.et` (puis R-107M au besoin) :
+Child prefab in GDC AR Lib, for example `GDC_Radio_ANPRC77_Backpack.et` (then R-107M if needed):
 
-- Couper la radio vanilla, comme les sacs « inert » de CRF : `BaseRadioComponent` et `SCR_RadioComponent` désactivés. Le sac reste reconnu par CVON.
-- Remplacer le composant d'objet, sans en ajouter un second (les deux héritent d'`InventoryItemComponent`) : désactiver `SCR_DeployableInventoryItemInventoryComponent`, ajouter `SCR_UniversalInventoryStorageComponent` avec les attributs de la PRC-77 (nom, icône, poids, 2×2, `SLOT_BACKPACK`) et un `m_fMaxWeight`. Variante : `SCR_FilteredInventoryStorageComponent` limité aux radios.
-- Retirer le déploiement : `SCR_RestrictedDeployableSpawnPointComponent` désactivé, actions de déploiement remplacées par celles d'un sac (ouvrir, s'équiper, ramasser).
-- Garder `BaseLoadoutClothComponent`, le maillage et les sons.
-- Choix à faire : rangement libre ou réservé aux radios, poids maximum.
+- Turn off the vanilla radio, like CRF's "inert" backpacks: `BaseRadioComponent` and `SCR_RadioComponent` disabled. CVON still recognizes the backpack.
+- Replace the item component instead of adding a second one (both inherit from `InventoryItemComponent`): disable `SCR_DeployableInventoryItemInventoryComponent`, add `SCR_UniversalInventoryStorageComponent` with the PRC-77's attributes (name, icon, weight, 2×2, `SLOT_BACKPACK`) and an `m_fMaxWeight`. Variant: `SCR_FilteredInventoryStorageComponent` limited to radios.
+- Remove the deployment: `SCR_RestrictedDeployableSpawnPointComponent` disabled, deployment actions replaced by those of a backpack (open, equip, pick up).
+- Keep `BaseLoadoutClothComponent`, the mesh and the sounds.
+- To decide: free storage or radios only, maximum weight.
 
-Tests, d'abord sur Arland : inventaire (s'équiper, ranger et sortir la radio, poids) ; sac posé puis ramassé, mort du porteur ; radio rangée réglée par les radios par slot ; sur dédié avec deux clients, *Grab Handset* et haut-parleur du porteur.
+Tests, first on Arland: inventory (equip, store and take out the radio, weight); backpack dropped then picked up, death of the carrier; stored radio set by the per-slot radios; on a dedicated server with two clients, *Grab Handset* and the carrier's loudspeaker.
 
-Repli sans prefab : `m_bManpackNeedsRadioBackpack` à 0 sur `CVON_VONGameModeComponent`. Toute radio longue portée portée compte alors comme manpack, rangée dans un sac ordinaire, sans le visuel du poste dorsal.
+Fallback without a prefab: `m_bManpackNeedsRadioBackpack` at 0 on `CVON_VONGameModeComponent`. Any carried long-range radio then counts as a manpack, stored in an ordinary backpack, without the look of a back-carried set.
 
-### Filtre de notifications
+### Notification filter
 
-Le réglage `m_bDisableNotifications` (Community) ou `m_bDisableChat` (RL) des lobbies bloque toutes les notifications des joueurs vivants sauf les pings GM (400-499), dont les résultats d'examen ACE (ajoutés à `ENotification` sans numéro fixé). Sous RL, on ne peut donc pas couper le chat sans couper ACE. Un filtre GDC qui ne masque qu'une liste serait la seule façon de le faire.
+The lobbies' `m_bDisableNotifications` (Community) or `m_bDisableChat` (RL) setting blocks every notification of living players except GM pings (400-499), including ACE examination results (added to `ENotification` without a fixed number). Under RL, the chat therefore cannot be turned off without turning off ACE's results. A GDC filter that only hides a list would be the only way to do it.
 
-- D'abord, regarder en jeu ce qui s'affiche avec le réglage à 0. `PS_GameMode_Lobby.et` règle déjà `m_iKillFeedType` à `DISABLED`, et `SCR_NotificationSenderComponent` peut couper les départs (`m_bShowPlayerLeftNotification`) : le filtre n'est peut-être plus nécessaire.
-- Si le filtre reste utile : un prefab à poser dans la mission (présent, il active le filtre) ; liste des notifications masquées dans un `.conf`, un par défaut dans GDC AR Lib, remplaçable par mission ; ne bloquer que ce qui est listé ; ne pas dépendre du lobby.
-- Laisser tout voir aux admins et aux joueurs morts ou spectateurs (détection vanilla à vérifier au lobby, au briefing et en spectateur).
-- Décider du sort des messages du GM (700 et plus) et de `PLAYER_TELEPORTED_SELF` (117) avec le module `GDC_Teleport`.
-- Tester sur serveur dédié avec un client non admin (un admin voit les résultats ACE malgré le filtre).
+- First, look in game at what is displayed with the setting at 0. `PS_GameMode_Lobby.et` already sets `m_iKillFeedType` to `DISABLED`, and `SCR_NotificationSenderComponent` can turn off departures (`m_bShowPlayerLeftNotification`): the filter may no longer be needed.
+- If the filter is still useful: a prefab to place in the mission (its presence enables the filter); list of hidden notifications in a `.conf`, a default one in GDC AR Lib, replaceable per mission; only block what is listed; do not depend on the lobby.
+- Let admins and dead or spectating players see everything (vanilla detection to be checked in the lobby, in the briefing and as a spectator).
+- Decide what to do with GM messages (700 and above) and `PLAYER_TELEPORTED_SELF` (117) along with the `GDC_Teleport` module.
+- Test on a dedicated server with a non-admin client (an admin sees ACE results despite the filter).
 
-### Équipages TILW loin des joueurs
+### TILW crews far from the players
 
-Loin des joueurs, l'équipage d'un véhicule TILW ne monte pas (IA en LOD max). Tester d'abord sur Arland si `GDC_ForceGroupActiveLODComponent` sur un groupe nommé (`m_entityName` du groupe d'équipage) suffit ; sinon, une relance de la montée. Les tireurs en `m_useIdleGroups` ont leur propre groupe.
+Far from the players, the crew of a TILW vehicle does not get in (AI at max LOD). First test on Arland whether `GDC_ForceGroupActiveLODComponent` on a named group (`m_entityName` of the crew group) is enough; otherwise, order them to get in again. Gunners with `m_useIdleGroups` have their own group.
